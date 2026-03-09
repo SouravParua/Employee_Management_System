@@ -1,0 +1,103 @@
+﻿@model Employee_Management_System.Models.ViewModel.EditProfileByEmployeeViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "~/Views/Shared/_LayoutEmployeeSidebar.cshtml";
+}
+
+<h3 class="mb-4">Edit Profile</h3>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<form asp-action="EmpEditDetails"
+      asp-controller="EditProfileByEmployee"
+      method="post"
+      enctype="multipart/form-data">
+
+ 
+
+    <input type="hidden" asp-for="EmployeeId" />
+    <input type="hidden" asp-for="ExistingImage" />
+
+    <!-- PROFILE IMAGE -->
+    <div class="mb-3 text-center">
+        <label class="form-label">Profile Image</label><br />
+
+        <img id="imagePreview"
+             src="@Model.ExistingImage"
+             alt="Profile Image"
+             style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid #ccc;" />
+
+        <input asp-for="NewImage"
+               type="file"
+               class="form-control mt-2"
+               accept="image/*"
+               onchange="previewImage(event)" />
+    </div>
+
+    <!-- Employee ID -->
+      <div>
+       <h5 class="mt-2 text-muted">
+            Employee ID: <strong>@Model.EmployeeId</strong>
+        </h5>
+      </div>
+
+    <!-- EDITABLE -->
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <!-- READ ONLY -->
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Designation</label>
+        <input asp-for="DesignationName" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Salary</label>
+        <input asp-for="Salary" class="form-control" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Profile
+    </button>
+
+    <a asp-controller="EmployeeDashboard"
+       asp-action="EmployeeDashboard"
+       class="btn btn-secondary ms-2">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/EditEmpDetailsByEmployee.js">
+        
+    </script>
+}

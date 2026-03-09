@@ -1,0 +1,119 @@
+﻿@model Employee_Management_System.Models.ViewModel.AdminEditProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Admin Profile";
+    Layout = "~/Views/Shared/_LayoutAdminSidebar.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Edit Profile</h4>
+                </div>
+
+                <div class="card-body">
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["Error"]</div>
+                    }
+
+                    <form asp-action="EditProfile"
+                          asp-controller="AdminEditProfile"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <!-- ADMIN ID (READ-ONLY) -->
+                        <div class="mb-3">
+                            <label class="form-label">Admin ID</label>
+                            <input asp-for="AdminId"
+                                   class="form-control"
+                                   readonly />
+                        </div>
+
+                        <!-- FULL NAME (letters only) -->
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input asp-for="FullName" id="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" id="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- PHONE NUMBER (numbers only, 10 digits) -->
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input asp-for="PhoneNumber"
+                                   id="PhoneNumber"
+                                   type="tel"
+                                   class="form-control"
+                                   pattern="\d{10}"
+                                   title="Enter a 10-digit phone number" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <!-- DESIGNATION (letters only) -->
+                        <div class="mb-3">
+                            <label class="form-label">Designation</label>
+                            <select asp-for="DesignationId" class="form-control" asp-items="Model.DesignationList">
+                                <option value="">-- Select Designation --</option>
+                            </select>
+                            <span asp-validation-for="DesignationId" class="text-danger"></span>
+                        </div>
+
+                        <!-- EXISTING IMAGE -->
+                        <div class="mb-3 text-center">
+                            <label class="form-label d-block">Current Image</label>
+
+                            <img id="imagePreview"
+                                 src="@Model.ExistingImage"
+                                 class="rounded-circle border mb-3"
+                                 style="width:150px;height:150px;object-fit:cover;" />
+
+                            <input type="hidden" asp-for="ExistingImage" />
+                        </div>
+
+                        <!-- NEW IMAGE -->
+                        <div class="mb-3">
+                            <label class="form-label">Upload New Image</label>
+                            <input asp-for="NewImage"
+                                   type="file"
+                                   id="NewImage"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png"
+                                   onchange="previewImage(event)" />
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success px-4">
+                                Update Profile
+                            </button>
+
+                            <a asp-controller="AdminDashboard"
+                               asp-action="AdminDashboard"
+                               class="btn btn-secondary px-4 ms-2">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/AdminEditProfile.js" asp-append-version="true"></script>
+}

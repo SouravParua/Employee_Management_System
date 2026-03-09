@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Employee_Management_System.Models.ViewModel.EmpViewSubmittedTask>
+
+@{
+    ViewData["Title"] = "Submitted Tasks";
+    Layout = "~/Views/Shared/_LayoutEmployeeSidebar.cshtml";
+}
+
+<h3 class="mb-4">✅ My Submitted Tasks</h3>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-primary text-center">
+        <tr>
+            <th>Task ID</th>
+            <th>Admin</th>
+            <th>Admin Email</th>
+            <th>Task Query</th>
+            <th>Assigned On</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Submission Note</th>
+            <th>File</th>
+            <th>Submitted On</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center">@item.TaskId</td>
+
+                <td>@item.AdminName</td>
+                <td>@item.AdminEmail</td>
+
+                <td style="max-width:250px;">
+                    @item.TaskQuery
+                </td>
+
+                <td>@item.TaskAssignDate.ToString("dd-MM-yyyy")</td>
+                <td>@item.TaskDueDate.ToString("dd-MM-yyyy")</td>
+
+                <td class="text-center">
+                    <span class="badge bg-info">@item.TaskStatus</span>
+                </td>
+
+                <td>@item.SubmissionNote</td>
+
+                <td class="text-center">
+                    @if (!string.IsNullOrEmpty(item.SubmissionFile))
+                    {
+                        <a href="~/uploadTaskFiles/@item.SubmissionFile"
+                           target="_blank"
+                           class="btn btn-sm btn-outline-primary">
+                            📎 View
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No File</span>
+                    }
+                </td>
+
+                <td>@item.SubmittedOn.ToString("dd-MM-yyyy hh:mm tt")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,58 @@
+﻿@model List<Employee_Management_System.Models.ViewModel.EmployeeListViewModel>
+
+
+@{
+    ViewData["Title"] = "Employee Search";
+  
+}
+
+@if (!Model.Any())
+{
+    <tr>
+        <td colspan="10" class="text-center text-muted">
+            No employees found
+        </td>
+    </tr>
+}
+else
+{
+    foreach (var emp in Model)
+    {
+        <tr>
+            <td>@emp.EmployeeId</td>
+            <td>
+                <img src="@emp.ImagePath" class="rounded-circle border" width="55" height="55" />
+            </td>
+            <td>@emp.FullName</td>
+            <td>@emp.Email</td>
+            <td>@emp.PhoneNumber</td>
+            <td>₹ @emp.Salary</td>
+            <td>@emp.Designation</td>
+
+            <td>
+                <a asp-controller="Task"
+                   asp-action="AssignLoad"
+                   asp-route-id="@emp.EmployeeId"
+                   class="btn btn-sm btn-info">
+                    ✏ Assign
+                </a>
+            </td>
+
+            <td>
+                <a asp-controller="EmployeeDetailsEdit"
+                   asp-action="Edit"
+                   asp-route-id="@emp.EmployeeId"
+                   class="btn btn-sm btn-secondary">
+                    ✏ Edit
+                </a>
+            </td>
+
+            <td>
+                <button class="btn btn-sm btn-warning"
+                        onclick="openDeleteModal(@emp.EmployeeId)">
+                    🗑 Remove
+                </button>
+            </td>
+        </tr>
+    }
+}

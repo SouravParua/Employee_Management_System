@@ -1,0 +1,104 @@
+﻿@model Employee_Management_System.Models.ViewModel.SubmitTaskPageViewModel
+
+
+@{
+    ViewData["Title"] = "View Task";
+    Layout = "~/Views/Shared/_LayoutEmployeeSidebar.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">📋 Task Details</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Task Details Table -->
+                    <table class="table table-bordered table-striped">
+                        <tbody>
+                            <!-- Employee Info -->
+                            <tr>
+                                <th>Employee Name</th>
+                                <td>@Model.TaskViewModel.EmployeeName</td>
+                            </tr>
+
+                            <!-- Admin Info -->
+                            <tr>
+                                <th>Admin Email</th>
+                                <td>@Model.TaskViewModel.AdminEmail</td>
+                            </tr>
+                            <tr>
+                                <th>Admin Phone</th>
+                                <td>@Model.TaskViewModel.AdminPhoneNumber</td>
+                            </tr>
+
+                            <!-- Task Info -->
+                            <tr>
+                                <th>Task Description</th>
+                                <td>@Model.TaskViewModel.TaskQuery</td>
+                            </tr>
+                            <tr>
+                                <th>Assigned On</th>
+                                <td>@Model.TaskViewModel.TaskAssignDateTime.ToString("dd MMM yyyy hh:mm tt")</td>
+                            </tr>
+                            <tr>
+                                <th>Due Date</th>
+                                <td>@Model.TaskViewModel.TaskDueDateTime.ToString("dd MMM yyyy hh:mm tt")</td>
+                            </tr>
+                           
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <!-- Submission Form -->
+                    <form asp-action="SubmitTask"
+                          asp-controller="TaskSubmit"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <input type="hidden" asp-for="Submit.TaskId" required />
+                        <input type="hidden" asp-for="TaskViewModel.EmployeeId">
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select asp-for="Submit.SubmissionStatus" class="form-select" required>
+                                <option value="">-- Select Status --</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Submitted">Submitted</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Submission Note</label>
+                            <textarea asp-for="Submit.SubmissionNote"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Add a note (optional)" ></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Upload Task File</label>
+                            <input asp-for="Submit.TaskFile"
+                                   type="file"
+                                   class="form-control"  />
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Submit Task
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

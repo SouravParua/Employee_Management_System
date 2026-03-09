@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Task Reports";
+    Layout = "~/Views/Shared/_LayoutAdminSidebar.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- TOP NAV BUTTONS -->
+    <div class="btn-group mb-4 w-100">
+        <button class="btn btn-warning active"
+                onclick="loadTasks('Pending', this)">
+            ⏳ Pending
+        </button>
+
+        <button class="btn btn-info text-white"
+                onclick="loadTasks('Processing', this)">
+            🔄 Processing
+        </button>
+
+        <button class="btn btn-success"
+                onclick="loadTasks('Submitted', this)">
+            ✅ Submitted
+        </button>
+    </div>
+
+    <!-- TABLE LOADS HERE -->
+    <div id="taskReportContainer"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/TaskTableReportView.js"></script>
+    <script src="~/js/deleteTaskModal.js"></script>
+}

@@ -1,0 +1,95 @@
+﻿@model Employee_Management_System.Models.ViewModel.AddProductViewModel
+
+@{
+    ViewData["Title"] = "Add Product";
+    Layout = "~/Views/Shared/_LayoutAdminSidebar.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white text-center">
+            <h4 class="mb-0">Add Product</h4>
+        </div>
+        <div class="card-body">
+
+            @if (TempData["ProductAddSuccess"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["ProductAddSuccess"]
+                </div>
+            }
+
+            <form asp-action="AddProduct" asp-controller="ProductAdd" method="post" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Product Name</label>
+                    <input asp-for="ProductName" class="form-control" required />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea asp-for="ProductDescription" class="form-control" required></textarea>
+                    <span asp-validation-for="ProductDescription" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input asp-for="ProductPrice" class="form-control" required />
+                    <span asp-validation-for="ProductPrice" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input asp-for="ProductQuantity" class="form-control" required />
+                    <span asp-validation-for="ProductQuantity" class="text-danger"></span>
+                </div>
+
+                <!-- Main Category -->
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select id="MainCategory" asp-for="ProductMainCategoryId"
+                            asp-items="@(new SelectList(Model.Categories ?? new List<ProductCategory>(), "CategoryId", "CategoryName"))"
+                            class="form-select" required>
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="ProductMainCategoryId" class="text-danger"></span>
+                </div>
+
+                <!-- Sub Category -->
+                <div class="mb-3">
+                    <label class="form-label">Sub Category</label>
+                    <select id="SubCategory" asp-for="ProductSubCategoryId" class="form-select" required>
+                        <option value="">-- Select Sub Category --</option>
+                    </select>
+                    <span asp-validation-for="ProductSubCategoryId" class="text-danger"></span>
+                </div>
+
+                <!-- Product Type -->
+                <div class="mb-3">
+                    <label class="form-label">Product Type</label>
+                    <select id="ProductType" asp-for="ProductTypeId" class="form-select" required>
+                        <option value="">-- Select Product Type --</option>
+                    </select>
+                    <span asp-validation-for="ProductTypeId" class="text-danger"></span>
+                </div>
+
+                <!-- Product Image -->
+                <div class="mb-3">
+                    <label class="form-label">Product Image</label>
+                    <img id="productImagePreview" src="" class="card-img-bottom mb-3" style="width:150px;height:150px;object-fit:cover;display:none;" />
+                    <input asp-for="ProductImage" type="file" class="form-control" onchange="previewProductImage(event)" required />
+                    <span asp-validation-for="ProductImage" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success d-block mx-auto">Add Product</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/ProductCascadingDropdown.js"></script>
+    <script src="~/js/ProductImagePreview.js"></script>
+}

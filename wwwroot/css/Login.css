@@ -1,0 +1,130 @@
+﻿/* ===== RESET ===== */
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== PAGE BACKGROUND ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+}
+
+/* ===== NAVBAR FIX ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* ===== CENTER LOGIN CARD BELOW NAVBAR ===== */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+}
+
+/* ===== LOGIN CARD ===== */
+form {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 14px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease;
+}
+
+/* ===== TITLE ===== */
+.login-title {
+    text-align: center;
+    margin-bottom: 16px;
+    color: #1f2937;
+}
+
+/* ===== ROLE ===== */
+.role-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    color: blue;
+}
+
+    .role-option input[type="radio"] {
+        accent-color: #ff5722;
+        cursor: pointer;
+    }
+
+
+/* ===== INPUTS ===== */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #374151;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ff5722;
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.25);
+}
+
+/* ===== ERRORS ===== */
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #1d4ed8;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #e64a19;
+    }
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,68 @@
+﻿@model Employee_Management_System.Models.ViewModel.AdminTaskAssignViewModel
+
+@{
+    ViewData["Title"] = "Task Assign To The Employee By Admin";
+    Layout = "~/Views/Shared/_LayoutAdminSidebar.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+            <h4>Assign Task to @Model.EmployeeName</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="text-center mb-3">
+                <img src="@Model.EmployeeImage" class="rounded-circle border" width="120" height="120" />
+            </div>
+
+            <form asp-action="AssignTask" method="post">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Admin ID</label>
+                        <input asp-for="AdminId" class="form-control" readonly />
+                    </div>
+
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Employee ID</label>
+                    <input asp-for="EmployeeId" class="form-control" readonly />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Employee Email</label>
+                    <input asp-for="EmployeeEmail" class="form-control" readonly />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Assign Date & Time</label>
+                    <input asp-for="AssignDateTime" type="datetime-local" class="form-control" readonly />
+                </div>
+                </div>
+
+                <!-- Hidden values for POST binding -->
+                <input type="hidden" asp-for="EmployeeId" />
+                <input type="hidden" asp-for="EmployeeName" />
+                <input type="hidden" asp-for="EmployeeEmail" />
+                <input type="hidden" asp-for="EmployeeImage" />
+                <input type="hidden" asp-for="AssignDateTime" />
+
+                <div class="mb-3">
+                    <label class="form-label">Task Description</label>
+                    <textarea asp-for="TaskDescription" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Due Date & Time</label>
+                    <input asp-for="DueDateTime" type="datetime-local" class="form-control" required />
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success px-5">Assign Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

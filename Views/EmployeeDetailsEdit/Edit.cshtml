@@ -1,0 +1,100 @@
+﻿@model Employee_Management_System.Models.ViewModel.EmployeeListViewModel
+
+@{
+    ViewData["Title"] = "Edit Employee";
+    Layout = "~/Views/Shared/_LayoutAdminSidebar.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+            <h4>Edit Employee</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <form asp-controller="EmployeeDetailsEdit" asp-action="Edit" method="post">
+
+                <!-- Employee Image -->
+                <div class="text-center mb-4">
+                    <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/images/default-user.png" : Model.ImagePath)"
+                         class="rounded-circle shadow"
+                         style="width:150px;height:150px;object-fit:cover;border:3px solid #198754;" />
+                </div>
+
+                <!-- Hidden fields -->
+                <input asp-for="EmployeeId" type="hidden" />
+                <input asp-for="FullName" type="hidden" />
+                <input asp-for="PhoneNumber" type="hidden" />
+                <input asp-for="ImagePath" type="hidden" />
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label>Employee ID</label>
+                        <input value="@Model.EmployeeId" class="form-control" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Name</label>
+                        <input value="@Model.FullName" class="form-control" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Email</label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Phone</label>
+                        <input value="@Model.PhoneNumber" class="form-control" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Salary</label>
+                        <input asp-for="Salary"
+                               id="Salary"
+                               type="number"
+                               class="form-control"
+                               min="0"
+                               step="0.01" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Designation</label>
+
+                        <select asp-for="DesignationId"
+                                asp-items="Model.DesignationList"
+                                class="form-control">
+
+                            <option value="">-- Select Designation --</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a asp-controller="EmployeeDetails" asp-action="EmployeeList" class="btn btn-secondary">
+                        ⬅ Back
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        💾 Save Changes
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

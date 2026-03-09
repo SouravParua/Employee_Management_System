@@ -1,0 +1,71 @@
+﻿@model Employee_Management_System.Models.ViewModel.LoginViewModel
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+
+
+<form asp-action="Login" asp-controller="LoginController2" method="post" autocomplete="off">
+
+    <div class="login-card">
+
+        <!-- TITLE (TOP) -->
+        <h2 class="login-title">Sign in</h2>
+
+        <!-- RADIO BUTTONS (BELOW TITLE) -->
+        <div class="role-group">
+            <label class="role-option">
+                <input type="radio" name="Role" value="Admin" />
+                <span>Admin</span>
+            </label>
+
+            <label class="role-option">
+                <input type="radio" name="Role" value="Employee" />
+                <span>Employee</span>
+            </label>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+                   name="Email"
+                   id="Email"
+                   class="form-control"
+                   autocomplete="username"
+                   required />
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+            <label>Password</label>
+
+            <input type="password"
+                   name="Password"
+                   id="Password"
+                   class="form-control"
+                   autocomplete="current-password"
+                   required />
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+    </div>
+
+</form>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Login.css" />
+}
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/Login.js"></script>
+}

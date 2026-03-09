@@ -1,0 +1,146 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var userRole = Context.Session.GetString("UserRole");
+    var isLoggedIn = !string.IsNullOrEmpty(userRole);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Disable browser caching -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <title>@ViewData["Title"] - Employee_Management_System</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Employee_Management_System.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/toast.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-primary border-bottom box-shadow">
+            <div class="container-fluid">
+
+                <span class="navbar-brand text-white">
+                    Employee_Management_System
+                </span>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <!-- LEFT MENU -->
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="RegistrationController1"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Privacy
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- RIGHT MENU -->
+                    <ul class="navbar-nav">
+
+                        @* NOT LOGGED IN *@
+                        @if (!isLoggedIn)
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-outline-light ms-2 text-white"
+                                   asp-controller="LoginController2"
+                                   asp-action="Login">
+                                    Login
+                                </a>
+                            </li>
+                        }
+                        @* ADMIN *@
+                        else if (userRole == "Admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="AdminDashboard"
+                                   asp-action="AdminDashboard">
+                                    Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item ms-2">
+                                <a class="btn btn-outline-danger"
+                                   asp-controller="LoginController2"
+                                   asp-action="LogOut">
+                                    Logout
+                                </a>
+                            </li>
+                        }
+                        @* EMPLOYEE *@
+                        else if (userRole == "Employee")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="EmployeeDashboard"
+                                   asp-action="EmployeeDashboard">
+                                    Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item ms-2">
+                                <a class="btn btn-outline-danger"
+                                   asp-controller="LoginController2"
+                                   asp-action="LogOut">
+                                    Logout
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main role="main" class="container-fluid mt-3">
+        @RenderBody()
+    </main>
+
+    <!-- TOASTS -->
+    <!-- Toast container -->
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <!-- Hidden divs for TempData -->
+    @if (TempData["Success"] != null)
+    {
+        <div id="toastSuccess" data-message="@TempData["Success"]" style="display:none"></div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div id="toastError" data-message="@TempData["Error"]" style="display:none"></div>
+    }
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+   
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/toast.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
